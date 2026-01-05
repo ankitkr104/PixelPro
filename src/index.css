@@ -11,6 +11,48 @@
 
 @layer base {
   :root {
+    /* Light mode variables */
+    --background: 0 0% 100%;
+    --foreground: 222 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 4.9%;
+
+    --primary: 187 94% 43%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 187 94% 43%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens - Light mode */
+    --code-bg: 210 40% 98%;
+    --code-border: 214 32% 91%;
+    --success: 142 76% 36%;
+    --gradient-primary: linear-gradient(135deg, hsl(187 94% 43%) 0%, hsl(199 89% 48%) 100%);
+    --gradient-glow: 0 0 60px hsl(187 94% 43% / 0.2);
+    --shadow-glow: 0 0 40px hsl(187 94% 43% / 0.1);
+  }
+
+  .dark {
+    /* Dark mode variables */
     --background: 222 47% 6%;
     --foreground: 210 40% 98%;
 
@@ -39,20 +81,13 @@
     --input: 222 30% 15%;
     --ring: 187 94% 43%;
 
-    --radius: 0.75rem;
-
-    /* Custom tokens */
+    /* Custom tokens - Dark mode */
     --code-bg: 222 47% 5%;
     --code-border: 222 30% 20%;
     --success: 142 76% 36%;
     --gradient-primary: linear-gradient(135deg, hsl(187 94% 43%) 0%, hsl(199 89% 48%) 100%);
     --gradient-glow: 0 0 60px hsl(187 94% 43% / 0.3);
     --shadow-glow: 0 0 40px hsl(187 94% 43% / 0.15);
-  }
-
-  .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
   }
 }
 
@@ -64,10 +99,27 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Smooth transitions for theme changes */
+  *,
+  *::before,
+  *::after {
+    transition: 
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  /* Prevent transitions on page load */
+  .no-transition * {
+    transition: none !important;
   }
 }
 
@@ -88,6 +140,36 @@
 
 .code-scrollbar::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
+}
+
+/* Theme-aware selection colors */
+::selection {
+  background: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+::-moz-selection {
+  background: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+/* Focus ring improvements for accessibility */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 0 0% 20%;
+    --muted-foreground: 0 0% 40%;
+  }
+  
+  .dark {
+    --border: 0 0% 80%;
+    --muted-foreground: 0 0% 60%;
+  }
 }
 
 /* Animations */

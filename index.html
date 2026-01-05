@@ -25,6 +25,24 @@
     <meta name="twitter:title" content="PixelPro - AI-Powered UI Component Generator" />
     <meta name="twitter:description" content="Generate beautiful UI components with AI. Describe your component and get clean, production-ready code instantly." />
     <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Theme Flash Prevention Script -->
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('pixelpro-theme');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        const theme = savedTheme || 'system';
+        const actualTheme = theme === 'system' ? systemTheme : theme;
+        
+        document.documentElement.classList.add(actualTheme);
+        
+        // Prevent transitions on page load
+        document.documentElement.classList.add('no-transition');
+        setTimeout(() => {
+          document.documentElement.classList.remove('no-transition');
+        }, 100);
+      })();
+    </script>
   </head>
 
   <body>

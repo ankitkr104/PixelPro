@@ -71,14 +71,22 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "theme-transition": {
+          "0%": { opacity: "0.8" },
+          "100%": { opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "theme-transition": "theme-transition 0.3s ease-out",
       },
       boxShadow: {
         'glow': 'var(--shadow-glow)',
         'glow-lg': '0 0 60px hsl(187 94% 43% / 0.25)',
+      },
+      transitionProperty: {
+        'theme': 'background-color, border-color, color, box-shadow',
       },
     },
   },
